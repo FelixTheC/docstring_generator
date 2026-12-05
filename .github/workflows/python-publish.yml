@@ -64,5 +64,14 @@ jobs:
       - name: Build package
         run: uv build
 
+      - name: Scan project with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: './dist'
+          scanners: 'vuln,secret'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '1'
+
       - name: Publish package distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
