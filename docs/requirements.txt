@@ -31,4 +31,4 @@ tqdm>=4.70.1
 ujson>=5.4.0
 urllib3>=1.26.5
 wcwidth>=0.8.2
-pymdown-extensions>=10.0
+pymdown-extensions>=13.1.2
